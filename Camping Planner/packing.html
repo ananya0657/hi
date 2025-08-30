@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Packing Checklist</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      backdrop-filter: brightness(0.6);
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      padding: 30px;
+      margin-top: 50px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    .accordion-button {
+      background-color: #3a3a3a;
+      color: #fff;
+      font-weight: bold;
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: #4caf50;
+      color: #000;
+    }
+    .accordion-body {
+      background-color: #2c2c2c;
+      color: #f8f9fa;
+    }
+    .accordion-body ul {
+      padding-left: 20px;
+    }
+    .accordion-body li {
+      margin-bottom: 8px;
+    }
+    footer {
+      background: rgba(0, 0, 0, 0.7);
+      color: #ccc;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark bg-opacity-75 shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="home.html">🌲 Camping Planner</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">🏠 Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="trip.html?dest=manali">🌄 Trip Info</a></li>
+        <li class="nav-item"><a class="nav-link" href="packing.html?dest=manali">🎒 Packing</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">📩 Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 id="title">🎒 Packing List</h2>
+  <div class="accordion mt-4" id="packingAccordion"></div>
+</div>
+
+<footer>
+  &copy; 2025 Camping Planner | Packed with 🎒 & 🌲
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const gearLists = {
+    manali: {
+      name: "Manali",
+      gear: ["🧥 Thermal wear", "🧤 Gloves", "🥾 Trekking shoes", "💊 Medicines", "🍫 Snacks", "🔋 Power bank"]
+    },
+    ladakh: {
+      name: "Ladakh",
+      gear: ["🧣 Woolen clothes", "🧴 Sunscreen", "🧪 Oxygen can", "🥾 Trekking boots", "📷 Camera", "🍪 Energy bars"]
+    },
+    ooty: {
+      name: "Ooty",
+      gear: ["🌧️ Raincoat", "🧶 Sweater", "👟 Walking shoes", "☂️ Umbrella", "🔭 Binoculars", "📓 Notebook"]
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const dest = params.get("dest");
+  const data = gearLists[dest];
+  const title = document.getElementById("title");
+  const accordion = document.getElementById("packingAccordion");
+
+  if (data) {
+    title.innerHTML = `🎒 Packing List for ${data.name}`;
+    accordion.innerHTML = `
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            Essentials to Pack
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show">
+          <div class="accordion-body">
+            <ul>
+              ${data.gear.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    title.innerHTML = "🚫 Destination Not Found!";
+    accordion.innerHTML = `<p class="text-light">Please select a valid location from the homepage.</p>`;
+  }
+</script>
+</body>
+</html>
